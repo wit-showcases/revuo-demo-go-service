@@ -40,7 +40,16 @@ func main() {
 
 	// API routes
 	r.Route("/api", func(r chi.Router) {
-		// Product and order routes will be added here
+		// Products
+		r.Get("/products", handlers.ListProducts)
+		r.Post("/products", handlers.CreateProduct)
+		r.Get("/products/{id}", handlers.GetProduct)
+		r.Delete("/products/{id}", handlers.DeleteProduct)
+
+		// Orders
+		r.Get("/orders", handlers.ListOrders)
+		r.Post("/orders", handlers.CreateOrder)
+		r.Get("/orders/{id}", handlers.GetOrder)
 	})
 
 	port := os.Getenv("PORT")
